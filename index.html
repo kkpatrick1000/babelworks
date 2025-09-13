@@ -1,0 +1,1688 @@
+<html lang="zh-Hant"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Babelworks - 2025革命性装修设计平台</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3B82F6', // 明亮的蓝色作为主色调
+                        secondary: '#F97316', // 鲜明的橙色作为强调色
+                        dark: '#0F172A',
+                        darker: '#020617',
+                        light: '#1E293B',
+                        neutral: {
+                            100: '#F8FAFC',
+                            200: '#E2E8F0',
+                            300: '#CBD5E1',
+                            400: '#94A3B8',
+                            500: '#64748B',
+                            600: '#475569',
+                            700: '#334155',
+                            800: '#1E293B',
+                            900: '#0F172A',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    animation: {
+                        'float': 'float 3s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            }
+            .text-shadow-lg {
+                text-shadow: 0 4px 8px rgba(0,0,0,0.3), 0 2px 4px rgba(0,0,0,0.2);
+            }
+            .bg-gradient-primary {
+                background: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%);
+            }
+            .bg-blur {
+                backdrop-filter: blur(8px);
+            }
+            .scrollbar-hide::-webkit-scrollbar {
+                display: none;
+            }
+            .card-hover {
+                transition: all 0.3s ease;
+            }
+            .card-hover:hover {
+                transform: translateY(-5px);
+            }
+        }
+    </style>
+    <style>
+        /* 基础动画 */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes slideUp {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        @keyframes pulseScale {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        /* 英雄区域背景 - 深色主题调整 */
+        .hero-bg {
+            background-image: linear-gradient(rgba(15, 23, 42, 0.9), rgba(2, 6, 23, 0.95)), url('https://picsum.photos/id/1067/1920/1080');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        /* 服务卡片动画 */
+        .service-card {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px rgba(0, 0, 0, 0.2);
+        }
+        
+        .service-card:hover .service-icon {
+            background-color: #3B82F6;
+            color: white;
+            transform: scale(1.1);
+        }
+        
+        .service-icon {
+            transition: all 0.3s ease;
+        }
+        
+        /* 进度步骤样式 */
+        .process-step::before {
+            content: '';
+            position: absolute;
+            top: 30px;
+            right: -20px;
+            height: 2px;
+            width: 40px;
+            background-color: #3B82F6;
+        }
+        
+        .process-step:last-child::before {
+            display: none;
+        }
+        
+        @media (max-width: 768px) {
+            .process-step::before {
+                display: none;
+            }
+        }
+        
+        /* 客户见证轮播 */
+        .testimonial-slider {
+            scroll-snap-type: x mandatory;
+        }
+        
+        .testimonial-slide {
+            scroll-snap-align: start;
+        }
+        
+        /* 滚动渐入效果 */
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* 报价系统动画 */
+        .quote-benefit-item {
+            transition: all 0.3s ease;
+        }
+        
+        .quote-benefit-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -2px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* 按钮悬停效果 */
+        .btn-primary {
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .btn-primary::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(255, 255, 255, 0.1);
+            transform: scaleY(0);
+            transform-origin: bottom center;
+            transition: transform 0.3s ease;
+            z-index: -1;
+        }
+        
+        .btn-primary:hover::after {
+            transform: scaleY(1);
+        }
+        
+        /* 图片悬停放大效果 */
+        .img-hover-zoom {
+            overflow: hidden;
+        }
+        
+        .img-hover-zoom img {
+            transition: transform 0.5s ease;
+        }
+        
+        .img-hover-zoom:hover img {
+            transform: scale(1.05);
+        }
+        
+        /* 导航栏滚动效果 */
+        .navbar-scroll {
+            transition: all 0.3s ease;
+        }
+    </style>
+</head>
+<body class="font-sans text-neutral-200 bg-darker">
+    <!-- 滚动进度条 -->
+    <div class="progress-container fixed top-0 left-0 w-full h-1 bg-transparent z-50">
+        <div class="progress-bar h-1 bg-secondary w-0 transition-all duration-300"></div>
+    </div>
+
+    <!-- 导航栏 -->
+    <header id="navbar" class="navbar-scroll fixed w-full z-40 bg-transparent">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="#" class="flex items-center space-x-2">
+                <!-- 改为橙色住家图标，去掉方框 -->
+                <i class="fa fa-home text-secondary text-3xl shadow-lg"></i>
+                <span class="text-white font-bold text-xl text-shadow">Babelworks</span>
+            </a>
+            
+            <!-- 桌面导航 -->
+            <nav class="hidden md:flex items-center space-x-8">
+                <a href="#services" class="text-white hover:text-neutral-300 transition-colors duration-300 relative group">
+                    我們的服務
+                    <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-secondary transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <a href="#process" class="text-white hover:text-neutral-300 transition-colors duration-300 relative group">
+                    服務流程
+                    <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-secondary transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <a href="#why-us" class="text-white hover:text-neutral-300 transition-colors duration-300 relative group">
+                    為什麼選擇我們
+                    <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-secondary transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <a href="#quote" class="text-white hover:text-neutral-300 transition-colors duration-300 relative group">
+                    免費報價
+                    <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-secondary transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <a href="#join-us" class="text-white hover:text-neutral-300 transition-colors duration-300 relative group">
+                    師傅加入
+                    <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-secondary transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <a href="#quote" class="bg-secondary hover:bg-secondary/90 text-white px-6 py-2 rounded-full transition-all duration-300 btn-primary">
+                    立即諮詢
+                </a>
+            </nav>
+            
+            <!-- 移动端菜单按钮 -->
+            <button id="menu-toggle" class="md:hidden text-white text-2xl focus:outline-none">
+                <i class="fa fa-bars"></i>
+            </button>
+        </div>
+        
+        <!-- 移动端导航菜单 -->
+        <div id="mobile-menu" class="hidden md:hidden bg-dark shadow-lg absolute w-full transform transition-all duration-300 ease-in-out -translate-y-2 opacity-0 pointer-events-none">
+            <div class="container mx-auto px-4 py-4 flex flex-col space-y-4">
+                <a href="#services" class="text-neutral-200 hover:text-primary transition-colors py-2 border-b border-neutral-800">我們的服務</a>
+                <a href="#process" class="text-neutral-200 hover:text-primary transition-colors py-2 border-b border-neutral-800">服務流程</a>
+                <a href="#why-us" class="text-neutral-200 hover:text-primary transition-colors py-2 border-b border-neutral-800">為什麼選擇我們</a>
+                <a href="#quote" class="text-neutral-200 hover:text-primary transition-colors py-2 border-b border-neutral-800">免費報價</a>
+                <a href="#join-us" class="text-neutral-200 hover:text-primary transition-colors py-2 border-b border-neutral-800">師傅加入</a>
+                <a href="#quote" class="bg-primary text-white px-6 py-3 rounded-full text-center transition-colors mt-2">立即諮詢</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 英雄区域 -->
+    <section class="hero-bg min-h-screen flex items-center justify-center text-white relative overflow-hidden">
+        <!-- 装饰元素 - 深色主题增加发光效果 -->
+        <div class="absolute top-20 left-10 w-60 h-60 bg-primary/10 rounded-full blur-3xl animate-pulse-slow"></div>
+        <div class="absolute bottom-20 right-10 w-80 h-80 bg-secondary/10 rounded-full blur-3xl animate-pulse-slow" style="animation-delay: 1s;"></div>
+        
+        <div class="container mx-auto px-4 py-20 md:py-32 relative z-10">
+            <div class="max-w-4xl mx-auto text-center slide-up">
+                <span class="inline-block bg-white/10 backdrop-blur-sm px-4 py-2 rounded-full text-sm font-medium mb-6 animate-fadeIn">
+                    2025年全新升級 | 超過1000個成功案例
+                </span>
+                <h1 class="text-[clamp(2.5rem,6vw,4.5rem)] font-bold leading-tight mb-6 text-shadow-lg">
+                    讓您的家<br><span class="text-secondary">煥然一新</span>
+                </h1>
+                <p class="text-[clamp(1rem,2vw,1.25rem)] text-white/90 mb-10 max-w-2xl mx-auto">
+                    全港領先的一站式裝修設計平台，為您提供專業、透明、可靠的裝修服務。2025革命性體驗，連接本地優質師傅。
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center gap-4">
+                    <a href="#quote" class="bg-secondary hover:bg-secondary/90 text-white px-8 py-4 rounded-full text-lg font-medium transition-all duration-300 transform hover:scale-105 btn-primary">
+                        免費報價
+                    </a>
+                    <a href="#services" class="bg-white/10 hover:bg-white/20 text-white border border-white/30 px-8 py-4 rounded-full text-lg font-medium transition-all duration-300 transform hover:scale-105">
+                        了解服務 <i class="fa fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+                
+                <!-- 信任标识 -->
+                <div class="mt-16 bg-white/10 backdrop-blur-sm rounded-xl p-6 inline-block">
+                    <p class="text-white/80 text-sm mb-4">客戶信賴的選擇</p>
+                    <div class="flex flex-wrap justify-center gap-8 items-center">
+                        <div class="flex items-center">
+                            <div class="text-secondary text-2xl mr-2">
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                            </div>
+                            <span>4.9/5 評分</span>
+                        </div>
+                        <div>超過1000+ 客戶</div>
+                        <div>98% 滿意度</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 波浪装饰 - 深色主题调整 -->
+        <div class="absolute bottom-0 left-0 right-0">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 100" class="w-full h-auto fill-dark">
+                <path d="M0,64L60,69.3C120,75,240,85,360,80C480,75,600,53,720,48C840,43,960,53,1080,58.7C1200,64,1320,64,1380,64L1440,64L1440,100L1380,100C1320,100,1200,100,1080,100C960,100,840,100,720,100C600,100,480,100,360,100C240,100,120,100,60,100L0,100Z"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- 我們的服務 -->
+    <section id="services" class="py-20 bg-dark">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16 fade-in-section">
+                <span class="inline-block text-primary font-medium mb-2">我們的服務</span>
+                <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold text-white mb-4">全方位裝修解決方案</h2>
+                <p class="text-neutral-400 max-w-2xl mx-auto text-lg">
+                    無論是全屋翻新還是局部改造，我們都有專業團隊為您提供最優質的服務
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- 服務卡片 1 -->
+                <div class="service-card bg-light rounded-xl shadow-lg overflow-hidden fade-in-section">
+                    <div class="img-hover-zoom h-48">
+                        <img src="https://picsum.photos/id/1048/600/400" alt="全屋裝修示例圖" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <div class="service-icon w-12 h-12 bg-primary/10 text-primary rounded-lg flex items-center justify-center text-2xl mb-4">
+                            <i class="fa fa-home"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">全屋裝修</h3>
+                        <p class="text-neutral-400">
+                            從毛坯房到精裝修，我們提供一站式全屋翻新服務。無論是現代簡約、工業風格還是北歐設計，專業團隊為您打造理想家居。
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- 服務卡片 2 -->
+                <div class="service-card bg-light rounded-xl shadow-lg overflow-hidden fade-in-section" style="transition-delay: 100ms;">
+                    <div class="img-hover-zoom h-48">
+                        <img src="https://picsum.photos/id/1060/600/400" alt="室內設計示例圖" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <div class="service-icon w-12 h-12 bg-primary/10 text-primary rounded-lg flex items-center justify-center text-2xl mb-4">
+                            <i class="fa fa-paint-brush"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">室內設計</h3>
+                        <p class="text-neutral-400">
+                            專業設計師為您打造獨特風格，3D效果圖讓您提前看見夢想家居，量身定制符合您需求與品味的室內空間。
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- 服務卡片 3 -->
+                <div class="service-card bg-light rounded-xl shadow-lg overflow-hidden fade-in-section" style="transition-delay: 200ms;">
+                    <div class="img-hover-zoom h-48">
+                        <img src="https://picsum.photos/id/177/600/400" alt="商業裝修示例圖" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <div class="service-icon w-12 h-12 bg-primary/10 text-primary rounded-lg flex items-center justify-center text-2xl mb-4">
+                            <i class="fa fa-building"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">商業裝修</h3>
+                        <p class="text-neutral-400">
+                            辦公室、店舖、餐廳等商業空間設計，提升品牌形象和客戶體驗，創造既美觀又實用的商業環境。
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- 服務卡片 4 -->
+                <div class="service-card bg-light rounded-xl shadow-lg overflow-hidden fade-in-section" style="transition-delay: 300ms;">
+                    <div class="img-hover-zoom h-48">
+                        <img src="https://picsum.photos/id/1062/600/400" alt="傢俬訂做示例圖" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <div class="service-icon w-12 h-12 bg-primary/10 text-primary rounded-lg flex items-center justify-center text-2xl mb-4">
+                            <i class="fa fa-couch"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">傢俬訂做</h3>
+                        <p class="text-neutral-400">
+                            度身訂造各類傢俬，完美配合您的空間需求和個人品味，提供高品質、獨特設計的定制家具解決方案。
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 服务数据 -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mt-16 fade-in-section">
+                <div class="text-center p-6 bg-light/50 rounded-xl">
+                    <div class="text-4xl font-bold text-primary mb-2 counter">5000+</div>
+                    <p class="text-neutral-400">成功案例</p>
+                </div>
+                <div class="text-center p-6 bg-light/50 rounded-xl">
+                    <div class="text-4xl font-bold text-primary mb-2 counter">150+</div>
+                    <p class="text-neutral-400">專業師傅</p>
+                </div>
+                <div class="text-center p-6 bg-light/50 rounded-xl">
+                    <div class="text-4xl font-bold text-primary mb-2 counter">12+</div>
+                    <p class="text-neutral-400">行業經驗</p>
+                </div>
+                <div class="text-center p-6 bg-light/50 rounded-xl">
+                    <div class="text-4xl font-bold text-primary mb-2 counter">98%</div>
+                    <p class="text-neutral-400">客戶滿意度</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 簡單流程 -->
+    <section id="process" class="py-20 bg-darker">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16 fade-in-section">
+                <span class="inline-block text-primary font-medium mb-2">服務流程</span>
+                <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold text-white mb-4">6個簡單步驟</h2>
+                <p class="text-neutral-400 max-w-2xl mx-auto text-lg">
+                    讓您輕鬆完成裝修項目，無需擔心複雜流程
+                </p>
+            </div>
+            
+            <div class="relative">
+                <div class="hidden md:block absolute left-0 right-0 top-1/2 h-1 bg-primary/30 -translate-y-1/2 z-0"></div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-6 gap-8 relative z-10">
+                    <!-- 步驟 1 -->
+                    <div class="process-step relative bg-light rounded-xl shadow-lg p-6 text-center fade-in-section transform hover:-translate-y-2 transition-transform duration-300">
+                        <div class="w-14 h-14 bg-primary text-white rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4 shadow-lg shadow-primary/20">1</div>
+                        <h3 class="text-lg font-bold text-white mb-2">選擇服務</h3>
+                        <p class="text-neutral-400 text-sm">
+                            根據需求選擇全屋裝修、室內設計、商業裝修或傢俬訂做
+                        </p>
+                    </div>
+                    
+                    <!-- 步驟 2 -->
+                    <div class="process-step relative bg-light rounded-xl shadow-lg p-6 text-center fade-in-section transform hover:-translate-y-2 transition-transform duration-300" style="transition-delay: 100ms;">
+                        <div class="w-14 h-14 bg-primary text-white rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4 shadow-lg shadow-primary/20">2</div>
+                        <h3 class="text-lg font-bold text-white mb-2">制定預算</h3>
+                        <p class="text-neutral-400 text-sm">
+                            專業顧問協助了解市場價格，制定合適預算方案
+                        </p>
+                    </div>
+                    
+                    <!-- 步驟 3 -->
+                    <div class="process-step relative bg-light rounded-xl shadow-lg p-6 text-center fade-in-section transform hover:-translate-y-2 transition-transform duration-300" style="transition-delay: 200ms;">
+                        <div class="w-14 h-14 bg-primary text-white rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4 shadow-lg shadow-primary/20">3</div>
+                        <h3 class="text-lg font-bold text-white mb-2">專業配對</h3>
+                        <p class="text-neutral-400 text-sm">
+                            24小時內配對最合適的師傅、團隊或設計師
+                        </p>
+                    </div>
+                    
+                    <!-- 步驟 4 -->
+                    <div class="process-step relative bg-light rounded-xl shadow-lg p-6 text-center fade-in-section transform hover:-translate-y-2 transition-transform duration-300" style="transition-delay: 300ms;">
+                        <div class="w-14 h-14 bg-primary text-white rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4 shadow-lg shadow-primary/20">4</div>
+                        <h3 class="text-lg font-bold text-white mb-2">免費度尺</h3>
+                        <p class="text-neutral-400 text-sm">
+                            專業師傅上門度尺，3日內提供透明報價單
+                        </p>
+                    </div>
+                    
+                    <!-- 步驟 5 -->
+                    <div class="process-step relative bg-light rounded-xl shadow-lg p-6 text-center fade-in-section transform hover:-translate-y-2 transition-transform duration-300" style="transition-delay: 400ms;">
+                        <div class="w-14 h-14 bg-primary text-white rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4 shadow-lg shadow-primary/20">5</div>
+                        <h3 class="text-lg font-bold text-white mb-2">全程支援</h3>
+                        <p class="text-neutral-400 text-sm">
+                            專屬客服群組協調進度，工程款項託管保障
+                        </p>
+                    </div>
+                    
+                    <!-- 步驟 6 -->
+                    <div class="process-step relative bg-light rounded-xl shadow-lg p-6 text-center fade-in-section transform hover:-translate-y-2 transition-transform duration-300" style="transition-delay: 500ms;">
+                        <div class="w-14 h-14 bg-primary text-white rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4 shadow-lg shadow-primary/20">6</div>
+                        <h3 class="text-lg font-bold text-white mb-2">完工保養</h3>
+                        <p class="text-neutral-400 text-sm">
+                            一年保養期，持續提供售後支援服務
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 精選案例 -->
+    <section class="py-20 bg-dark">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16 fade-in-section">
+                <span class="inline-block text-primary font-medium mb-2">成功案例</span>
+                <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold text-white mb-4">我們的得意之作</h2>
+                <p class="text-neutral-400 max-w-2xl mx-auto text-lg">
+                    探索真實客戶的裝修成果，感受我們的專業品質
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 fade-in-section">
+                <!-- 案例 1 -->
+                <div class="group relative rounded-xl overflow-hidden shadow-lg card-hover">
+                    <img src="https://picsum.photos/id/1040/800/600" alt="現代簡約風格裝修案例" class="w-full h-80 object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                        <h3 class="text-white text-xl font-bold">現代簡約風格</h3>
+                        <p class="text-white/80 mb-4">九龍灣私樓 | 850平方尺</p>
+                        <a href="#" class="text-white inline-flex items-center text-sm font-medium">
+                            查看詳情 <i class="fa fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- 案例 2 -->
+                <div class="group relative rounded-xl overflow-hidden shadow-lg card-hover">
+                    <img src="https://picsum.photos/id/1058/800/600" alt="北歐風格裝修案例" class="w-full h-80 object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                        <h3 class="text-white text-xl font-bold">北歐風格</h3>
+                        <p class="text-white/80 mb-4">將軍澳公屋 | 520平方尺</p>
+                        <a href="#" class="text-white inline-flex items-center text-sm font-medium">
+                            查看詳情 <i class="fa fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- 案例 3 -->
+                <div class="group relative rounded-xl overflow-hidden shadow-lg card-hover">
+                    <img src="https://picsum.photos/id/1068/800/600" alt="工業風格裝修案例" class="w-full h-80 object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                        <h3 class="text-white text-xl font-bold">工業風格</h3>
+                        <p class="text-white/80 mb-4">中環商業空間 | 1200平方尺</p>
+                        <a href="#" class="text-white inline-flex items-center text-sm font-medium">
+                            查看詳情 <i class="fa fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12 fade-in-section">
+                <a href="#" class="inline-flex items-center text-primary font-medium hover:text-primary/80 transition-colors">
+                    查看更多案例 <i class="fa fa-long-arrow-right ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 為什麼選擇我們 -->
+    <section id="why-us" class="py-20 bg-darker">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16 fade-in-section">
+                <span class="inline-block text-primary font-medium mb-2">為什麼選擇我們</span>
+                <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold text-white mb-4">Babelworks 優勢</h2>
+                <p class="text-neutral-400 max-w-2xl mx-auto text-lg">
+                    提供革命性的裝修體驗，讓您的家居改造過程輕鬆愉快
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+                <!-- 優勢 1 -->
+                <div class="bg-light rounded-xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 fade-in-section border border-neutral-800">
+                    <div class="w-16 h-16 bg-primary/10 text-primary rounded-full flex items-center justify-center text-3xl mb-6">
+                        <i class="fa fa-check-circle"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">專業可靠</h3>
+                    <p class="text-neutral-400">
+                        多年經驗和專業知識，為您提供一站式室內設計及翻新整修服務。所有師傅均經過嚴格篩選和認證。
+                    </p>
+                </div>
+                
+                <!-- 優勢 2 -->
+                <div class="bg-light rounded-xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 fade-in-section border border-neutral-800" style="transition-delay: 100ms;">
+                    <div class="w-16 h-16 bg-primary/10 text-primary rounded-full flex items-center justify-center text-3xl mb-6">
+                        <i class="fa fa-heart"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">熱誠服務</h3>
+                    <p class="text-neutral-400">
+                        基於對美學的追求，竭盡全力設計理想家居，關心您的各方面需要，提供貼心的客戶服務。
+                    </p>
+                </div>
+                
+                <!-- 優勢 3 -->
+                <div class="bg-light rounded-xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 fade-in-section border border-neutral-800" style="transition-delay: 200ms;">
+                    <div class="w-16 h-16 bg-primary/10 text-primary rounded-full flex items-center justify-center text-3xl mb-6">
+                        <i class="fa fa-bolt"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">精準高效</h3>
+                    <p class="text-neutral-400">
+                        透過精湛工藝，令工程準時完成，97%準時完工率，延誤有補償，將裝修過程變成愉快旅程。
+                    </p>
+                </div>
+            </div>
+            
+            <!-- 品質保證 -->
+            <div class="bg-gradient-primary rounded-2xl overflow-hidden fade-in-section shadow-xl">
+                <div class="grid grid-cols-1 md:grid-cols-3">
+                    <div class="p-8 text-white border-b md:border-b-0 md:border-r border-white/10">
+                        <div class="text-white text-4xl mb-4">
+                            <i class="fa fa-shield"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">工程款項託管保障</h3>
+                        <p class="text-white/80">
+                            工程費用按進度劃分，款項先由平台託管，驗收合格後才轉交師傅，保障您的權益。
+                        </p>
+                    </div>
+                    
+                    <div class="p-8 text-white border-b md:border-b-0 md:border-r border-white/10">
+                        <div class="text-white text-4xl mb-4">
+                            <i class="fa fa-user-circle"></i>
+                            <i class="fa fa-hard-hat" style="position: relative; left: -15px; top: 5px; font-size: 0.7em;"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">嚴格篩選認證師傅</h3>
+                        <p class="text-white/80">
+                            所有師傅均經過嚴格審查，必須有5年以上資歷，提供多個成功案例及有效資格牌照。
+                        </p>
+                    </div>
+                    
+                    <div class="p-8 text-white">
+                        <div class="text-white text-4xl mb-4">
+                            <i class="fa fa-wrench"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">一年保養承諾</h3>
+                        <p class="text-white/80">
+                            工程完成後提供一年保養期，其間客服專員隨時候命，為您提供支援和維修服務。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 免費報價系統 -->
+    <section id="quote" class="py-20 bg-dark relative overflow-hidden">
+        <!-- 装饰元素 - 深色主题增强视觉效果 -->
+        <div class="absolute top-0 right-0 w-96 h-96 bg-primary/5 rounded-full -mr-48 -mt-48"></div>
+        <div class="absolute bottom-0 left-0 w-64 h-64 bg-secondary/5 rounded-full -ml-32 -mb-32"></div>
+        
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="text-center mb-16 fade-in-section">
+                <span class="inline-block text-primary font-medium mb-2">免費報價</span>
+                <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold text-white mb-4">獲取免費裝修報價</h2>
+                <p class="text-neutral-400 max-w-2xl mx-auto text-lg">
+                    獲取最多5個免費報價。馬上提交簡單裝修資料，讓我們為你配對合適的設計公司！
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+                <!-- 報價系統左側：為什麼選擇我們的報價系統 -->
+                <div class="lg:col-span-1 fade-in-section">
+                    <h3 class="text-2xl font-bold text-white mb-8">為什麼選擇我們的報價系統？</h3>
+                    
+                    <div class="space-y-6">
+                        <div class="quote-benefit-item bg-light p-6 rounded-xl shadow-lg border border-neutral-800">
+                            <div class="flex items-start">
+                                <div class="bg-primary/10 text-primary p-3 rounded-lg mr-4">
+                                    <i class="fa fa-tags text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-lg font-bold text-white mb-2">免費比較多個報價</h4>
+                                    <p class="text-neutral-400">
+                                        一次提交，獲得最多5個報價，輕鬆比較價格和服務
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="quote-benefit-item bg-light p-6 rounded-xl shadow-lg border border-neutral-800">
+                            <div class="flex items-start">
+                                <div class="bg-primary/10 text-primary p-3 rounded-lg mr-4">
+                                    <i class="fa fa-shield text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-lg font-bold text-white mb-2">安全可靠</h4>
+                                    <p class="text-neutral-400">
+                                        所有設計公司均經過嚴格審核，確保服務質量和信譽
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="quote-benefit-item bg-light p-6 rounded-xl shadow-lg border border-neutral-800">
+                            <div class="flex items-start">
+                                <div class="bg-primary/10 text-primary p-3 rounded-lg mr-4">
+                                    <i class="fa fa-clock-o text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-lg font-bold text-white mb-2">節省時間</h4>
+                                    <p class="text-neutral-400">
+                                        無需逐一聯繫設計公司，我們為您匹配最合適的選擇
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="quote-benefit-item bg-light p-6 rounded-xl shadow-lg border border-neutral-800">
+                            <div class="flex items-start">
+                                <div class="bg-primary/10 text-primary p-3 rounded-lg mr-4">
+                                    <i class="fa fa-lock text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-lg font-bold text-white mb-2">資料保密</h4>
+                                    <p class="text-neutral-400">
+                                        您的個人信息和需求只會分享給匹配的設計公司
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 成功案例统计 -->
+                    <div class="mt-12 bg-light p-6 rounded-xl shadow-lg border border-neutral-800">
+                        <h4 class="text-lg font-bold text-white mb-4">客戶使用體驗</h4>
+                        <div class="flex items-center mb-4">
+                            <div class="text-secondary text-xl mr-2">
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                            </div>
+                            <span class="font-medium">4.9/5 客戶評分</span>
+                        </div>
+                        <p class="text-neutral-400 text-sm italic">
+                            "提交報價後很快就收到了3家公司的回復，比自己找省了很多時間，最終選擇了一家性價比很高的公司。"
+                        </p>
+                        <p class="text-white font-medium mt-2">— 陳小姐，新界東</p>
+                    </div>
+                </div>
+                
+                <!-- 報價系統右側：表單 -->
+                <div class="lg:col-span-2 bg-light rounded-2xl shadow-lg p-8 md:p-10 fade-in-section border border-neutral-800" style="transition-delay: 200ms;">
+                    <form id="quote-form" class="space-y-6">
+                        <h3 class="text-xl font-bold text-white mb-6">裝修內容</h3>
+                        
+                        <!-- 單位類別 -->
+                        <div class="quote-form-group">
+                            <label for="unit-type" class="block mb-2 font-medium text-white">單位類別 <span class="text-red-500">*</span></label>
+                            <select id="unit-type" name="unit-type" required="" class="w-full px-4 py-3 rounded-lg border border-neutral-700 bg-dark text-white focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-colors appearance-none" style="background-image: url('data:image/svg+xml;charset=US-ASCII,<svg width=\" 20\"="" height="\&quot;20\&quot;" xmlns="\&quot;http://www.w3.org/2000/svg\&quot;"><path d="\&quot;M7" 10l5="" 5="" 5-5z\"="" fill="\&quot;%2394A3B8\&quot;/">'); background-repeat: no-repeat; background-position: right 10px center;"&gt;
+                                <option value="" disabled="" selected="">請選擇單位類別</option>
+                                <option value="公屋">公屋</option>
+                                <option value="私樓">私樓</option>
+                                <option value="獨立屋">獨立屋</option>
+                                <option value="商業">商業</option>
+                            </path></select>
+                        </div>
+                        
+                        <!-- 大廈名稱 -->
+                        <div class="quote-form-group">
+                            <label for="building-name" class="block mb-2 font-medium text-white">大廈名稱</label>
+                            <input type="text" id="building-name" name="building-name" class="w-full px-4 py-3 rounded-lg border border-neutral-700 bg-dark text-white focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-colors" placeholder="請輸入大廈或屋苑名稱">
+                        </div>
+                        
+                        <!-- 單位狀態和實用面積 -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="quote-form-group">
+                                <label for="unit-status" class="block mb-2 font-medium text-white">單位狀態 <span class="text-red-500">*</span></label>
+                                <select id="unit-status" name="unit-status" required="" class="w-full px-4 py-3 rounded-lg border border-neutral-700 bg-dark text-white focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-colors appearance-none" style="background-image: url('data:image/svg+xml;charset=US-ASCII,<svg width=\" 20\"="" height="\&quot;20\&quot;" xmlns="\&quot;http://www.w3.org/2000/svg\&quot;"><path d="\&quot;M7" 10l5="" 5="" 5-5z\"="" fill="\&quot;%2394A3B8\&quot;/">'); background-repeat: no-repeat; background-position: right 10px center;"&gt;
+                                    <option value="" disabled="" selected="">請選擇單位狀態</option>
+                                    <option value="二手單位">二手單位</option>
+                                    <option value="新樓未收樓">新樓未收樓</option>
+                                    <option value="新樓已收樓">新樓已收樓</option>
+                                </path></select>
+                            </div>
+                            
+                            <div class="quote-form-group">
+                                <label for="unit-area" class="block mb-2 font-medium text-white">實用面積 (平方尺) <span class="text-red-500">*</span></label>
+                                <input type="number" id="unit-area" name="unit-area" required="" class="w-full px-4 py-3 rounded-lg border border-neutral-700 bg-dark text-white focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-colors" placeholder="請輸入實用面積">
+                            </div>
+                        </div>
+                        
+                        <!-- 已收樓和預計收樓月份 -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="quote-form-group">
+                                <label class="block mb-2 font-medium text-white">已收樓 <span class="text-red-500">*</span></label>
+                                <div class="flex space-x-6">
+                                    <label class="flex items-center cursor-pointer">
+                                        <input type="radio" name="received" value="是" required="" class="mr-2 text-primary"> 是
+                                    </label>
+                                    <label class="flex items-center cursor-pointer">
+                                        <input type="radio" name="received" value="否" required="" class="mr-2 text-primary"> 否
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="quote-form-group">
+                                <label for="expected-month" class="block mb-2 font-medium text-white">預計收樓月份</label>
+                                <select id="expected-month" name="expected-month" class="w-full px-4 py-3 rounded-lg border border-neutral-700 bg-dark text-white focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-colors appearance-none" style="background-image: url('data:image/svg+xml;charset=US-ASCII,<svg width=\" 20\"="" height="\&quot;20\&quot;" xmlns="\&quot;http://www.w3.org/2000/svg\&quot;"><path d="\&quot;M7" 10l5="" 5="" 5-5z\"="" fill="\&quot;%2394A3B8\&quot;/">'); background-repeat: no-repeat; background-position: right 10px center;"&gt;
+                                    <option value="" disabled="" selected="">請選擇預計收樓月份</option>
+                                    <option value="一月 - 三月 2025">一月 - 三月 2025</option>
+                                    <option value="四月 - 六月 2025">四月 - 六月 2025</option>
+                                    <option value="七月 - 九月 2025">七月 - 九月 2025</option>
+                                    <option value="十月 - 十二月 2025">十月 - 十二月 2025</option>
+                                    <option value="2026年或之後">2026年或之後</option>
+                                </path></select>
+                            </div>
+                        </div>
+                        
+                        <!-- 裝修類別和預算 -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="quote-form-group">
+                                <label for="renovation-type" class="block mb-2 font-medium text-white">裝修類別 <span class="text-red-500">*</span></label>
+                                <select id="renovation-type" name="renovation-type" required="" class="w-full px-4 py-3 rounded-lg border border-neutral-700 bg-dark text-white focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-colors appearance-none" style="background-image: url('data:image/svg+xml;charset=US-ASCII,<svg width=\" 20\"="" height="\&quot;20\&quot;" xmlns="\&quot;http://www.w3.org/2000/svg\&quot;"><path d="\&quot;M7" 10l5="" 5="" 5-5z\"="" fill="\&quot;%2394A3B8\&quot;/">'); background-repeat: no-repeat; background-position: right 10px center;"&gt;
+                                    <option value="" disabled="" selected="">請選擇裝修類別</option>
+                                    <option value="全屋裝修">全屋裝修</option>
+                                    <option value="局部裝修">局部裝修</option>
+                                    <option value="只做設計">只做設計</option>
+                                    <option value="傢俬訂做">傢俬訂做</option>
+                                </path></select>
+                            </div>
+                            
+                            <div class="quote-form-group">
+                                <label for="budget" class="block mb-2 font-medium text-white">裝修預算 (港幣) <span class="text-red-500">*</span></label>
+                                <select id="budget" name="budget" required="" class="w-full px-4 py-3 rounded-lg border border-neutral-700 bg-dark text-white focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-colors appearance-none" style="background-image: url('data:image/svg+xml;charset=US-ASCII,<svg width=\" 20\"="" height="\&quot;20\&quot;" xmlns="\&quot;http://www.w3.org/2000/svg\&quot;"><path d="\&quot;M7" 10l5="" 5="" 5-5z\"="" fill="\&quot;%2394A3B8\&quot;/">'); background-repeat: no-repeat; background-position: right 10px center;"&gt;
+                                    <option value="" disabled="" selected="">請選擇預算範圍</option>
+                                    <option value="5萬以下">5萬以下</option>
+                                    <option value="5-10萬">5-10萬</option>
+                                    <option value="10-20萬">10-20萬</option>
+                                    <option value="20-50萬">20-50萬</option>
+                                    <option value="50萬以上">50萬以上</option>
+                                </path></select>
+                            </div>
+                        </div>
+                        
+                        <!-- 風格和優先考慮 -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="quote-form-group">
+                                <label for="style" class="block mb-2 font-medium text-white">風格 <span class="text-red-500">*</span></label>
+                                <select id="style" name="style" required="" class="w-full px-4 py-3 rounded-lg border border-neutral-700 bg-dark text-white focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-colors appearance-none" style="background-image: url('data:image/svg+xml;charset=US-ASCII,<svg width=\" 20\"="" height="\&quot;20\&quot;" xmlns="\&quot;http://www.w3.org/2000/svg\&quot;"><path d="\&quot;M7" 10l5="" 5="" 5-5z\"="" fill="\&quot;%2394A3B8\&quot;/">'); background-repeat: no-repeat; background-position: right 10px center;"&gt;
+                                    <option value="" disabled="" selected="">請選擇喜歡的風格</option>
+                                    <option value="沒有偏好">沒有偏好</option>
+                                    <option value="現代簡約">現代簡約</option>
+                                    <option value="北歐風格">北歐風格</option>
+                                    <option value="工業風格">工業風格</option>
+                                    <option value="新中式">新中式</option>
+                                    <option value="美式鄉村">美式鄉村</option>
+                                    <option value="其他">其他</option>
+                                </path></select>
+                            </div>
+                            
+                            <div class="quote-form-group">
+                                <label class="block mb-2 font-medium text-white">裝修優先考慮 <span class="text-red-500">*</span></label>
+                                <div class="flex space-x-6">
+                                    <label class="flex items-center cursor-pointer">
+                                        <input type="radio" name="priority" value="預算為主" required="" class="mr-2 text-primary"> 預算為主
+                                    </label>
+                                    <label class="flex items-center cursor-pointer">
+                                        <input type="radio" name="priority" value="設計為主" required="" class="mr-2 text-primary"> 設計為主
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <hr class="my-8 border-neutral-700">
+                        
+                        <h3 class="text-xl font-bold text-white mb-6">聯絡資料</h3>
+                        
+                        <!-- 姓名、電郵、電話 -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="quote-form-group">
+                                <label for="name" class="block mb-2 font-medium text-white">姓名 <span class="text-red-500">*</span></label>
+                                <input type="text" id="name" name="name" required="" class="w-full px-4 py-3 rounded-lg border border-neutral-700 bg-dark text-white focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-colors" placeholder="您的姓名">
+                            </div>
+                            
+                            <div class="quote-form-group">
+                                <label for="email" class="block mb-2 font-medium text-white">電郵地址 <span class="text-red-500">*</span></label>
+                                <input type="email" id="email" name="email" required="" class="w-full px-4 py-3 rounded-lg border border-neutral-700 bg-dark text-white focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-colors" placeholder="您的電郵地址">
+                            </div>
+                        </div>
+                        
+                        <div class="quote-form-group">
+                            <label for="phone" class="block mb-2 font-medium text-white">聯絡號碼 <span class="text-red-500">*</span></label>
+                            <div class="flex">
+                                <div class="bg-neutral-900 px-4 py-3 rounded-l-lg border border-r-0 border-neutral-700 flex items-center text-white">
+                                    香港 (+852)
+                                </div>
+                                <input type="tel" id="phone" name="phone" required="" class="w-full px-4 py-3 rounded-r-lg border border-neutral-700 bg-dark text-white focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-colors" placeholder="您的聯絡號碼">
+                            </div>
+                        </div>
+                        
+                        <!-- 額外資料 -->
+                        <div class="quote-form-group">
+                            <label for="additional-info" class="block mb-2 font-medium text-white">額外資料</label>
+                            <textarea id="additional-info" name="additional-info" rows="4" class="w-full px-4 py-3 rounded-lg border border-neutral-700 bg-dark text-white focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-colors" placeholder="請填寫大廈或屋苑名稱、喜愛的室內設計公司和其他設計需求"></textarea>
+                        </div>
+                        
+                        <!-- 上載平面圖 -->
+                        <div class="quote-form-group">
+                            <label class="block mb-2 font-medium text-white">上載平面圖 (可選)</label>
+                            <p class="text-neutral-500 text-sm mb-3">格式為PDF 或 JPEG (20MB或以下)</p>
+                            <div class="file-upload-area border-2 border-dashed border-neutral-700 rounded-lg p-6 text-center hover:border-primary transition-colors cursor-pointer">
+                                <input type="file" id="floor-plan" name="floor-plan" accept=".pdf,.jpg,.jpeg" class="hidden">
+                                <label for="floor-plan" class="cursor-pointer">
+                                    <div class="text-primary text-3xl mb-2">
+                                        <i class="fa fa-cloud-upload"></i>
+                                    </div>
+                                    <p class="text-white font-medium mb-1">點擊或拖放文件到這裡</p>
+                                    <p class="text-neutral-500 text-sm">支持 PDF, JPG 格式，最大 20MB</p>
+                                </label>
+                            </div>
+                            <div id="file-name" class="mt-2 hidden">
+                                <span id="selected-file-name" class="text-white"></span>
+                                <button type="button" id="remove-file" class="text-red-500 ml-2 text-sm">移除</button>
+                            </div>
+                        </div>
+                        
+                        <!-- 同意條款 -->
+                        <div class="quote-form-group">
+                            <label class="flex items-start cursor-pointer">
+                                <input type="checkbox" name="agree-terms" required="" class="mt-1 mr-2 text-primary">
+                                <span class="text-neutral-400">我同意此表格中提供的詳細信息將分享予Babelworks及其推薦的室內設計公司。</span>
+                            </label>
+                        </div>
+                        
+                        <div class="quote-form-group">
+                            <label class="flex items-start cursor-pointer">
+                                <input type="checkbox" name="receive-updates" class="mt-1 mr-2 text-primary">
+                                <span class="text-neutral-400">我希望接收Babelworks提供的家居靈感、小貼士和指南。</span>
+                            </label>
+                        </div>
+                        
+                        <div class="text-center">
+                            <p class="text-neutral-500 mb-6">
+                                提交報價申請後，家庫小幫手將盡快與您聯繫。請確保您填寫的聯絡信息正確。
+                            </p>
+                            <button type="submit" class="bg-secondary hover:bg-secondary/90 text-white px-10 py-4 rounded-full text-lg font-medium transition-all duration-300 transform hover:scale-105 btn-primary w-full md:w-auto">
+                                提交報價申請
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 師傅加入 -->
+    <section id="join-us" class="py-20 bg-darker">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16 fade-in-section">
+                <span class="inline-block text-primary font-medium mb-2">師傅招募</span>
+                <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold text-white mb-4">加入我們的師傅團隊</h2>
+                <p class="text-neutral-400 max-w-2xl mx-auto text-lg">
+                    成為 Babelworks 認證師傅，獲得穩定訂單，享受工程款保障和專屬客服支援
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-5 gap-8 mb-16">
+                <div class="lg:col-span-2 bg-light rounded-xl p-8 shadow-lg fade-in-section border border-neutral-800">
+                    <h3 class="text-2xl font-bold text-white mb-6">為師傅帶來的好處</h3>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start">
+                            <div class="bg-primary/10 text-primary p-3 rounded-lg mr-4">
+                                <i class="fa fa-file-text-o text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-bold text-white mb-2">穩定訂單來源</h4>
+                                <p class="text-neutral-400">
+                                    透過平台獲得更多客戶，減少推廣成本，專注於提供優質服務
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="bg-primary/10 text-primary p-3 rounded-lg mr-4">
+                                <i class="fa fa-money text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-bold text-white mb-2">工程款保障</h4>
+                                <p class="text-neutral-400">
+                                    平台託管工程款項，確保您按時收到報酬，無需擔心欠款問題
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="bg-primary/10 text-primary p-3 rounded-lg mr-4">
+                                <i class="fa fa-headphones text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-bold text-white mb-2">專屬客服支援</h4>
+                                <p class="text-neutral-400">
+                                    我們的客服團隊將協助您處理各種問題，讓您的工作更順利
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="bg-primary/10 text-primary p-3 rounded-lg mr-4">
+                                <i class="fa fa-line-chart text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-bold text-white mb-2">業務增長機會</h4>
+                                <p class="text-neutral-400">
+                                    透過客戶評分和推薦，建立良好口碑，獲得更多高端客戶
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 成功師傅案例 -->
+                    <div class="mt-10 bg-dark p-6 rounded-xl shadow-lg border border-neutral-800">
+                        <div class="flex items-center mb-4">
+                            <img src="https://picsum.photos/id/177/100/100" alt="王師傅照片" class="w-14 h-14 rounded-full object-cover mr-4">
+                            <div>
+                                <h4 class="font-bold text-white">王師傅</h4>
+                                <p class="text-neutral-500 text-sm">全屋裝修 | 加入2年</p>
+                            </div>
+                        </div>
+                        <p class="text-neutral-400 text-sm italic mb-3">
+                            "加入Babelworks後，我的業務量增加了40%，而且不需要自己去找客戶，平台會根據我的專長分配合適的訂單，收款也很有保障。"
+                        </p>
+                        <div class="text-secondary text-sm">
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <span class="text-neutral-500 ml-2">客戶評分: 4.9/5</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="lg:col-span-3 bg-gradient-primary rounded-xl p-8 shadow-lg text-white fade-in-section" style="transition-delay: 200ms;">
+                    <h3 class="text-2xl font-bold mb-6">師傅入駐條件</h3>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                        <div class="bg-white/10 p-6 rounded-lg backdrop-blur-sm">
+                            <div class="text-white text-3xl mb-4">
+                                <i class="fa fa-calendar-check-o"></i>
+                            </div>
+                            <h4 class="text-xl font-bold mb-2">資歷要求</h4>
+                            <p class="text-white/80">
+                                必須有5年或以上相關裝修行業經驗，並持有有效專業資格牌照
+                            </p>
+                        </div>
+                        
+                        <div class="bg-white/10 p-6 rounded-lg backdrop-blur-sm">
+                            <div class="text-white text-3xl mb-4">
+                                <i class="fa fa-thumbs-up"></i>
+                            </div>
+                            <h4 class="text-xl font-bold mb-2">工藝標準</h4>
+                            <p class="text-white/80">
+                                必須符合《香港裝修指引》的工程標準，保證高品質的施工工藝
+                            </p>
+                        </div>
+                        
+                        <div class="bg-white/10 p-6 rounded-lg backdrop-blur-sm">
+                            <div class="text-white text-3xl mb-4">
+                                <i class="fa fa-smile-o"></i>
+                            </div>
+                            <h4 class="text-xl font-bold mb-2">服務態度</h4>
+                            <p class="text-white/80">
+                                具備良好的客戶服務意識，能夠有效溝通，理解客戶需求
+                            </p>
+                        </div>
+                        
+                        <div class="bg-white/10 p-6 rounded-lg backdrop-blur-sm">
+                            <div class="text-white text-3xl mb-4">
+                                <i class="fa fa-wrench"></i>
+                            </div>
+                            <h4 class="text-xl font-bold mb-2">設備要求</h4>
+                            <p class="text-white/80">
+                                配備必要的施工設備和工具，能夠獨立完成承接的工程項目
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <a href="#" class="inline-block bg-white text-primary hover:bg-neutral-100 px-8 py-4 rounded-full text-lg font-medium transition-all duration-300 transform hover:scale-105 btn-primary">
+                        立即申請加入
+                    </a>
+                </div>
+            </div>
+            
+            <!-- 入駐流程 -->
+            <div class="text-center mb-8 fade-in-section">
+                <h3 class="text-2xl font-bold text-white">簡單4步，完成入駐</h3>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-light rounded-xl p-6 text-center shadow-lg hover:shadow-xl transition-all duration-300 fade-in-section border border-neutral-800 transform hover:-translate-y-2">
+                    <div class="w-12 h-12 bg-primary text-white rounded-full flex items-center justify-center text-xl font-bold mx-auto mb-4 shadow-lg shadow-primary/20">1</div>
+                    <h4 class="font-bold text-white mb-2">提交申請</h4>
+                    <p class="text-neutral-400 text-sm">
+                        填寫基本資料和專業領域，上傳相關資格證明
+                    </p>
+                </div>
+                
+                <div class="bg-light rounded-xl p-6 text-center shadow-lg hover:shadow-xl transition-all duration-300 fade-in-section border border-neutral-800 transform hover:-translate-y-2" style="transition-delay: 100ms;">
+                    <div class="w-12 h-12 bg-primary text-white rounded-full flex items-center justify-center text-xl font-bold mx-auto mb-4 shadow-lg shadow-primary/20">2</div>
+                    <h4 class="font-bold text-white mb-2">資格審查</h4>
+                    <p class="text-neutral-400 text-sm">
+                        我們將審查您的資格和經驗，並進行實地考察
+                    </p>
+                </div>
+                
+                <div class="bg-light rounded-xl p-6 text-center shadow-lg hover:shadow-xl transition-all duration-300 fade-in-section border border-neutral-800 transform hover:-translate-y-2" style="transition-delay: 200ms;">
+                    <div class="w-12 h-12 bg-primary text-white rounded-full flex items-center justify-center text-xl font-bold mx-auto mb-4 shadow-lg shadow-primary/20">3</div>
+                    <h4 class="font-bold text-white mb-2">培訓認證</h4>
+                    <p class="text-neutral-400 text-sm">
+                        完成平台使用培訓，通過考核後獲得認證標章
+                    </p>
+                </div>
+                
+                <div class="bg-light rounded-xl p-6 text-center shadow-lg hover:shadow-xl transition-all duration-300 fade-in-section border border-neutral-800 transform hover:-translate-y-2" style="transition-delay: 300ms;">
+                    <div class="w-12 h-12 bg-primary text-white rounded-full flex items-center justify-center text-xl font-bold mx-auto mb-4 shadow-lg shadow-primary/20">4</div>
+                    <h4 class="font-bold text-white mb-2">開始接單</h4>
+                    <p class="text-neutral-400 text-sm">
+                        正式成為平台認證師傅，開始接收匹配的裝修訂單
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 客戶見證 -->
+    <section class="py-20 bg-dark">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16 fade-in-section">
+                <span class="inline-block text-primary font-medium mb-2">客戶體驗</span>
+                <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold text-white mb-4">客戶真實評價</h2>
+                <p class="text-neutral-400 max-w-2xl mx-auto text-lg">
+                    聽聽已經通過 Babelworks 完成裝修的客戶怎麼說
+                </p>
+            </div>
+            
+            <div class="relative">
+                <div class="overflow-x-auto pb-8 testimonial-slider scrollbar-hide">
+                    <div class="flex space-x-6 w-max px-4">
+                        <!-- 見證 1 -->
+                        <div class="testimonial-slide bg-light rounded-xl shadow-lg p-8 w-80 md:w-96 fade-in-section border border-neutral-800">
+                            <div class="text-secondary mb-4">
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                            </div>
+                            <p class="text-neutral-400 mb-6 italic">
+                                "透過 Babelworks 找到了合適的裝修師傅，整個過程非常順利。平台的客服團隊很負責任，全程跟進，讓我非常放心。裝修效果超出預期！"
+                            </p>
+                            <div class="flex items-center">
+                                <img src="https://picsum.photos/id/64/100/100" alt="陳女士照片" class="w-12 h-12 rounded-full object-cover mr-4">
+                                <div>
+                                    <h4 class="font-bold text-white">陳女士</h4>
+                                    <p class="text-neutral-500 text-sm">全屋裝修客戶</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 見證 2 -->
+                        <div class="testimonial-slide bg-light rounded-xl shadow-lg p-8 w-80 md:w-96 fade-in-section border border-neutral-800" style="transition-delay: 100ms;">
+                            <div class="text-secondary mb-4">
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                            </div>
+                            <p class="text-neutral-400 mb-6 italic">
+                                "作為一家新開的餐廳，我們需要快速完成裝修。Babelworks 推薦的團隊非常專業，不僅按時完工，品質也很好，幫助我們順利開業。"
+                            </p>
+                            <div class="flex items-center">
+                                <img src="https://picsum.photos/id/91/100/100" alt="李先生照片" class="w-12 h-12 rounded-full object-cover mr-4">
+                                <div>
+                                    <h4 class="font-bold text-white">李先生</h4>
+                                    <p class="text-neutral-500 text-sm">商業裝修客戶</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 見證 3 -->
+                        <div class="testimonial-slide bg-light rounded-xl shadow-lg p-8 w-80 md:w-96 fade-in-section border border-neutral-800" style="transition-delay: 200ms;">
+                            <div class="text-secondary mb-4">
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star-half-o"></i>
+                            </div>
+                            <p class="text-neutral-400 mb-6 italic">
+                                "訂做的傢俬非常合身，完美利用了我家的空間。設計師很有耐心，多次修改方案直到我滿意。平台的付款保障讓我很安心。"
+                            </p>
+                            <div class="flex items-center">
+                                <img src="https://picsum.photos/id/26/100/100" alt="張小姐照片" class="w-12 h-12 rounded-full object-cover mr-4">
+                                <div>
+                                    <h4 class="font-bold text-white">張小姐</h4>
+                                    <p class="text-neutral-500 text-sm">傢俬訂做客戶</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 見證 4 -->
+                        <div class="testimonial-slide bg-light rounded-xl shadow-lg p-8 w-80 md:w-96 fade-in-section border border-neutral-800" style="transition-delay: 300ms;">
+                            <div class="text-secondary mb-4">
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                            </div>
+                            <p class="text-neutral-400 mb-6 italic">
+                                "第一次裝修沒有經驗，感謝Babelworks的團隊全程指導，從設計到施工都很專業。最後的效果比我想象的還要好，朋友都很羨慕！"
+                            </p>
+                            <div class="flex items-center">
+                                <img src="https://picsum.photos/id/22/100/100" alt="黃先生照片" class="w-12 h-12 rounded-full object-cover mr-4">
+                                <div>
+                                    <h4 class="font-bold text-white">黃先生</h4>
+                                    <p class="text-neutral-500 text-sm">新樓裝修客戶</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 滑動控制按鈕 -->
+                <button id="prev-testimonial" class="absolute top-1/2 left-0 -translate-y-1/2 bg-light rounded-full w-12 h-12 shadow-lg flex items-center justify-center text-white hover:text-primary transition-colors focus:outline-none z-10">
+                    <i class="fa fa-angle-left text-xl"></i>
+                </button>
+                <button id="next-testimonial" class="absolute top-1/2 right-0 -translate-y-1/2 bg-light rounded-full w-12 h-12 shadow-lg flex items-center justify-center text-white hover:text-primary transition-colors focus:outline-none z-10">
+                    <i class="fa fa-angle-right text-xl"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 聯繫我們 -->
+    <section id="contact" class="py-20 bg-darker">
+        <div class="container mx-auto px-4">
+            <div class="max-w-5xl mx-auto">
+                <div class="text-center mb-12 fade-in-section">
+                    <span class="inline-block text-primary font-medium mb-2">聯繫我們</span>
+                    <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold text-white mb-4">隨時為您提供幫助</h2>
+                    <p class="text-neutral-400 max-w-2xl mx-auto text-lg">
+                        如有任何疑問，歡迎隨時聯繫我們，我們將盡快回覆您的查詢
+                    </p>
+                </div>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                    <div class="bg-light rounded-2xl shadow-lg p-8 fade-in-section border border-neutral-800">
+                        <h3 class="text-2xl font-bold text-white mb-6">聯絡信息</h3>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-start">
+                                <div class="bg-primary/10 text-primary p-3 rounded-lg mr-4">
+                                    <i class="fa fa-map-marker text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-lg font-bold text-white mb-1">地址</h4>
+                                    <p class="text-neutral-400">
+                                        香港中環皇后大道中123號
+                                    </p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="bg-primary/10 text-primary p-3 rounded-lg mr-4">
+                                    <i class="fa fa-phone text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-lg font-bold text-white mb-1">電話</h4>
+                                    <p class="text-neutral-400">
+                                        +852 1234 5678
+                                    </p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="bg-primary/10 text-primary p-3 rounded-lg mr-4">
+                                    <i class="fa fa-envelope text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-lg font-bold text-white mb-1">電郵</h4>
+                                    <p class="text-neutral-400">
+                                        info@babelworks.com
+                                    </p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="bg-primary/10 text-primary p-3 rounded-lg mr-4">
+                                    <i class="fa fa-clock-o text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-lg font-bold text-white mb-1">營業時間</h4>
+                                    <p class="text-neutral-400">
+                                        周一至周日 9:00-20:00
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-10">
+                            <h4 class="text-lg font-bold text-white mb-4">關注我們</h4>
+                            <div class="flex space-x-4">
+                                <a href="#" class="w-12 h-12 bg-primary text-white rounded-full flex items-center justify-center hover:bg-primary/90 transition-colors">
+                                    <i class="fa fa-facebook"></i>
+                                </a>
+                                <a href="#" class="w-12 h-12 bg-primary text-white rounded-full flex items-center justify-center hover:bg-primary/90 transition-colors">
+                                    <i class="fa fa-instagram"></i>
+                                </a>
+                                <a href="#" class="w-12 h-12 bg-primary text-white rounded-full flex items-center justify-center hover:bg-primary/90 transition-colors">
+                                    <i class="fa fa-whatsapp"></i>
+                                </a>
+                                <a href="#" class="w-12 h-12 bg-primary text-white rounded-full flex items-center justify-center hover:bg-primary/90 transition-colors">
+                                    <i class="fa fa-youtube-play"></i>
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <!-- 快速聯繫 -->
+                        <div class="mt-10 bg-dark p-6 rounded-xl">
+                            <h4 class="text-lg font-bold text-white mb-4">即時諮詢</h4>
+                            <p class="text-neutral-400 mb-4">工作時間內，我們的客服將即時回應您的查詢</p>
+                            <a href="#" class="inline-flex items-center bg-primary text-white px-4 py-2 rounded-lg hover:bg-primary/90 transition-colors">
+                                <i class="fa fa-comments mr-2"></i> 開始對話
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-light rounded-2xl shadow-lg p-8 fade-in-section border border-neutral-800" style="transition-delay: 200ms;">
+                        <h3 class="text-2xl font-bold text-white mb-6">發送訊息</h3>
+                        
+                        <form id="contact-form" class="space-y-6">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label for="contact-name" class="block text-white font-medium mb-2">姓名 *</label>
+                                    <input type="text" id="contact-name" name="contact-name" required="" class="w-full px-4 py-3 rounded-lg border border-neutral-700 bg-dark text-white focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-colors" placeholder="請輸入您的姓名">
+                                </div>
+                                
+                                <div>
+                                    <label for="contact-email" class="block text-white font-medium mb-2">電郵 *</label>
+                                    <input type="email" id="contact-email" name="contact-email" required="" class="w-full px-4 py-3 rounded-lg border border-neutral-700 bg-dark text-white focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-colors" placeholder="請輸入您的電郵地址">
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label for="contact-subject" class="block text-white font-medium mb-2">標題 *</label>
+                                <input type="text" id="contact-subject" name="contact-subject" required="" class="w-full px-4 py-3 rounded-lg border border-neutral-700 bg-dark text-white focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-colors" placeholder="請輸入訊息標題">
+                            </div>
+                            
+                            <div>
+                                <label for="contact-message" class="block text-white font-medium mb-2">訊息內容 *</label>
+                                <textarea id="contact-message" name="contact-message" rows="5" required="" class="w-full px-4 py-3 rounded-lg border border-neutral-700 bg-dark text-white focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-colors" placeholder="請輸入您的訊息內容"></textarea>
+                            </div>
+                            
+                            <button type="submit" class="bg-primary hover:bg-primary/90 text-white px-8 py-4 rounded-full text-lg font-medium transition-all duration-300 transform hover:scale-105 btn-primary w-full md:w-auto">
+                                發送訊息
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 頁腳 -->
+    <footer class="bg-dark text-white pt-16 pb-8">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+                <div>
+                    <div class="flex items-center space-x-2 mb-6">
+                        <!-- 页脚Logo也改为橙色住家图标 -->
+                        <i class="fa fa-home text-secondary text-3xl"></i>
+                        <span class="font-bold text-xl">Babelworks</span>
+                    </div>
+                    <p class="text-neutral-400 mb-6">
+                        全港領先的一站式裝修設計平台，為您提供專業、透明、可靠的裝修服務。
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-neutral-400 hover:text-white transition-colors">
+                            <i class="fa fa-facebook"></i>
+                        </a>
+                        <a href="#" class="text-neutral-400 hover:text-white transition-colors">
+                            <i class="fa fa-instagram"></i>
+                        </a>
+                        <a href="#" class="text-neutral-400 hover:text-white transition-colors">
+                            <i class="fa fa-whatsapp"></i>
+                        </a>
+                        <a href="#" class="text-neutral-400 hover:text-white transition-colors">
+                            <i class="fa fa-youtube-play"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-lg mb-6">服務</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-neutral-400 hover:text-white transition-colors">全屋裝修</a></li>
+                        <li><a href="#" class="text-neutral-400 hover:text-white transition-colors">室內設計</a></li>
+                        <li><a href="#" class="text-neutral-400 hover:text-white transition-colors">商業裝修</a></li>
+                        <li><a href="#" class="text-neutral-400 hover:text-white transition-colors">傢俬訂做</a></li>
+                        <li><a href="#" class="text-neutral-400 hover:text-white transition-colors">裝修保養</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-lg mb-6">關於我們</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-neutral-400 hover:text-white transition-colors">公司簡介</a></li>
+                        <li><a href="#" class="text-neutral-400 hover:text-white transition-colors">師傅招募</a></li>
+                        <li><a href="#" class="text-neutral-400 hover:text-white transition-colors">成功案例</a></li>
+                        <li><a href="#" class="text-neutral-400 hover:text-white transition-colors">裝修指南</a></li>
+                        <li><a href="#" class="text-neutral-400 hover:text-white transition-colors">常見問題</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-lg mb-6">聯繫我們</h4>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fa fa-map-marker mt-1 mr-3 text-primary"></i>
+                            <span class="text-neutral-400">香港中環皇后大道中123號</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa fa-phone mr-3 text-primary"></i>
+                            <span class="text-neutral-400">周一至周日 9:00-20:00</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa fa-envelope mr-3 text-primary"></i>
+                            <span class="text-neutral-400">info@babelworks.com</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa fa-clock-o mr-3 text-primary"></i>
+                            <span class="text-neutral-400">周一至周日 9:00-20:00</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-neutral-800 pt-8 mt-8">
+                <div class="flex flex-col md:flex-row justify-between items-center">
+                    <p class="text-neutral-500 text-sm mb-4 md:mb-0">© 2025 Babelworks. 保留所有權利。</p>
+                    <div class="flex space-x-6">
+                        <a href="#" class="text-neutral-500 hover:text-white text-sm transition-colors">隱私政策</a>
+                        <a href="#" class="text-neutral-500 hover:text-white text-sm transition-colors">服務條款</a>
+                        <a href="#" class="text-neutral-500 hover:text-white text-sm transition-colors">免責聲明</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 表單提交成功彈窗 -->
+    <div id="success-modal" class="fixed inset-0 bg-black/70 flex items-center justify-center z-50 hidden opacity-0 transition-opacity duration-300">
+        <div class="bg-light rounded-xl p-8 max-w-md w-full mx-4 text-center transform scale-95 transition-transform duration-300 shadow-2xl border border-neutral-800">
+            <div class="text-5xl text-primary mb-4">
+                <i class="fa fa-check-circle"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-white mb-2">提交成功！</h3>
+            <p class="text-neutral-400 mb-6">
+                感謝您的查詢，我們的專屬顧問將在24小時內與您聯繫
+            </p>
+            <button id="close-modal" class="bg-primary hover:bg-primary/90 text-white px-6 py-3 rounded-full transition-colors">
+                關閉
+            </button>
+        </div>
+    </div>
+
+    <!-- 回到頂部按鈕 -->
+    <button id="back-to-top" class="fixed bottom-8 right-8 bg-primary text-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg opacity-0 invisible transition-all duration-300 z-40">
+        <i class="fa fa-angle-up text-xl"></i>
+    </button>
+
+    <script>
+        // 导航栏滚动效果
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            const backToTop = document.getElementById('back-to-top');
+            
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-dark/95', 'shadow-md', 'py-2');
+                navbar.classList.remove('bg-transparent', 'py-4');
+                
+                // 显示回到顶部按钮
+                backToTop.classList.remove('opacity-0', 'invisible');
+                backToTop.classList.add('opacity-100', 'visible');
+            } else {
+                navbar.classList.remove('bg-dark/95', 'shadow-md', 'py-2');
+                navbar.classList.add('bg-transparent', 'py-4');
+                
+                // 隐藏回到顶部按钮
+                backToTop.classList.add('opacity-0', 'invisible');
+                backToTop.classList.remove('opacity-100', 'visible');
+            }
+            
+            // 更新滚动进度条
+            updateProgressBar();
+        });
+        
+        // 回到顶部功能
+        document.getElementById('back-to-top').addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        
+        // 移动端菜单切换
+        document.getElementById('menu-toggle').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (mobileMenu.classList.contains('hidden')) {
+                mobileMenu.classList.remove('hidden', '-translate-y-2', 'opacity-0', 'pointer-events-none');
+                mobileMenu.classList.add('translate-y-0', 'opacity-100', 'pointer-events-auto');
+            } else {
+                mobileMenu.classList.add('-translate-y-2', 'opacity-0', 'pointer-events-none');
+                mobileMenu.classList.remove('translate-y-0', 'opacity-100', 'pointer-events-auto');
+                // 延迟添加hidden类以允许动画完成
+                setTimeout(() => {
+                    mobileMenu.classList.add('hidden');
+                }, 300);
+            }
+        });
+        
+        // 客户见证滑动
+        const testimonialSlider = document.querySelector('.testimonial-slider');
+        const prevBtn = document.getElementById('prev-testimonial');
+        const nextBtn = document.getElementById('next-testimonial');
+        const slideWidth = 384; // 每个slide的宽度 + 间距
+        
+        prevBtn.addEventListener('click', () => {
+            testimonialSlider.scrollBy({ left: -slideWidth, behavior: 'smooth' });
+        });
+        
+        nextBtn.addEventListener('click', () => {
+            testimonialSlider.scrollBy({ left: slideWidth, behavior: 'smooth' });
+        });
+        
+        // 文件上传处理
+        const fileInput = document.getElementById('floor-plan');
+        const fileName = document.getElementById('file-name');
+        const selectedFileName = document.getElementById('selected-file-name');
+        const removeFile = document.getElementById('remove-file');
+        
+        fileInput.addEventListener('change', function() {
+            if (this.files.length > 0) {
+                selectedFileName.textContent = this.files[0].name;
+                fileName.classList.remove('hidden');
+            } else {
+                fileName.classList.add('hidden');
+            }
+        });
+        
+        removeFile.addEventListener('click', function() {
+            fileInput.value = '';
+            fileName.classList.add('hidden');
+        });
+        
+        // 表单提交处理
+        const forms = [
+            document.getElementById('quote-form'),
+            document.getElementById('contact-form')
+        ];
+        
+        forms.forEach(form => {
+            if (form) {
+                form.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    const modal = document.getElementById('success-modal');
+                    modal.classList.remove('hidden');
+                    // 触发动画
+                    setTimeout(() => {
+                        modal.classList.add('opacity-100');
+                        modal.querySelector('div').classList.remove('scale-95');
+                        modal.querySelector('div').classList.add('scale-100');
+                    }, 10);
+                    
+                    // 重置表单
+                    this.reset();
+                    fileName.classList.add('hidden');
+                });
+            }
+        });
+        
+        // 关闭弹窗
+        document.getElementById('close-modal').addEventListener('click', closeModal);
+        
+        function closeModal() {
+            const modal = document.getElementById('success-modal');
+            modal.classList.remove('opacity-100');
+            modal.querySelector('div').classList.remove('scale-100');
+            modal.querySelector('div').classList.add('scale-95');
+            // 延迟添加hidden类以允许动画完成
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+        
+        // 点击弹窗外部关闭
+        document.getElementById('success-modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+        
+        // 滚动渐入效果
+        const fadeElements = document.querySelectorAll('.fade-in-section');
+        
+        const fadeInObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    fadeInObserver.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+        
+        fadeElements.forEach(element => {
+            fadeInObserver.observe(element);
+        });
+        
+        // 滚动进度条功能
+        function updateProgressBar() {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.querySelector(".progress-bar").style.width = scrolled + "%";
+        }
+        
+        // 数字计数动画
+        function animateCounters() {
+            const counters = document.querySelectorAll('.counter');
+            const speed = 200;
+            
+            counters.forEach(counter => {
+                const updateCount = () => {
+                    // 从文本中提取数字
+                    const target = +counter.innerText.replace(/\D/g, '');
+                    const count = +counter.innerText.replace(/\D/g, '');
+                    const increment = target / speed;
+                    
+                    if (count < target) {
+                        // 保留原文本中的非数字字符（如+号）
+                        const suffix = counter.innerText.replace(/[0-9]/g, '');
+                        counter.innerText = Math.ceil(count + increment) + suffix;
+                        setTimeout(updateCount, 1);
+                    } else {
+                        counter.innerText = counter.innerText;
+                    }
+                };
+                
+                    // 当元素进入视口时开始动画
+                    const observerOptions = {
+                        threshold: 0.1
+                    };
+
+                    const observer = new IntersectionObserver((entries) => {
+                        entries.forEach(entry => {
+                            if (entry.isIntersecting) {
+                                updateCount();
+                                observer.unobserve(entry.target);
+                            }
+                        });
+                    }, observerOptions);
+
+                    observer.observe(counter);
+                });
+            }
+
+            // 初始化调用
+            document.addEventListener('DOMContentLoaded', function() {
+                // 检查是否在视口中有计数器元素
+                const counters = document.querySelectorAll('.counter');
+                if (counters.length > 0) {
+                    animateCounters();
+                }
+                
+                // 添加滚动事件监听器
+                window.onscroll = function() {
+                    updateProgressBar();
+                };
+            });
+        </script>
+    </body>
+</html>
